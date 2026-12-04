@@ -18,8 +18,17 @@ async function stackGenreTags() {
 
 	const outputTarget = document.querySelector(".catalogue-tags").parentElement.parentElement;
 
-	const rootGenres = userAppliedTags.filter((genre) => !genreParents[genre]?.length);
-	const output = generateOutputPart(userAppliedTags, genreParents, rootGenres, 0);
+	const appliedGenres = new Set(userAppliedTags);
+	const genresWithAppliedChildren = new Set();
+	for (const genre of appliedGenres) {
+		for (const parent of genreParents[genre] ?? []) {
+			if (appliedGenres.has(parent)) {
+				genresWithAppliedChildren.add(parent);
+			}
+		}
+	}
+	const bottomGenres = [...appliedGenres].filter((genre) => !genresWithAppliedChildren.has(genre));
+	const output = bottomGenres.map((genre) => generateOutputPart(appliedGenres, genreParents, genre, 0)).join("");
 
 	outputTarget.outerHTML += `
         <div data-added-by="chrome-extension::Nixinova::GenreStackFM">
@@ -45,13 +54,13 @@ async function getGenreParents() {
 	return genreParents;
 }
 
-function generateOutputPart(userAppliedTags, genreParents, genres, depth) {
-	let text = "";
-	for (const genre of genres) {
-		if (!userAppliedTags.includes(genre)) continue;
-		text += `<div style="margin-left: ${depth * 32}px;"><span style="${style}">${genre}</span></div>`;
-		const subgenres = Object.keys(genreParents).filter((g) => genreParents[g].includes(genre));
-		text += generateOutputPart(userAppliedTags, genreParents, subgenres, depth + 1);
+function generateOutputPart(appliedGenres, genreParents, genre, depth, ancestors = new Set()) {
+	if (ancestors.has(genre)) return "";
+	const nextAncestors = new Set(ancestors).add(genre);
+	let text = `<div style="margin-left: ${depth * 32}px;"><span style="${style}">${genre}</span></div>`;
+	for (const parent of genreParents[genre] ?? []) {
+		if (!appliedGenres.has(parent)) continue;
+		text += generateOutputPart(appliedGenres, genreParents, parent, depth + 1, nextAncestors);
 	}
 	return text;
 }
