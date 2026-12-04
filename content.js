@@ -57,9 +57,9 @@ async function getGenreParents() {
 function generateOutputPart(appliedGenres, genreParents, genre, depth, ancestors = new Set()) {
 	if (ancestors.has(genre)) return "";
 	const nextAncestors = new Set(ancestors).add(genre);
-	let text = `<div style="margin-left: ${depth * 32}px;"><span style="${style}">${genre}</span></div>`;
+	const textColour = appliedGenres.has(genre) ? "" : "color: red;";
+	let text = `<div style="margin-left: ${depth * 32}px;"><span style="${style} ${textColour}">${genre}</span></div>`;
 	for (const parent of genreParents[genre] ?? []) {
-		if (!appliedGenres.has(parent)) continue;
 		text += generateOutputPart(appliedGenres, genreParents, parent, depth + 1, nextAncestors);
 	}
 	return text;
