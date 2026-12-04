@@ -1,4 +1,4 @@
-const [artist, album, track] = window.location.pathname.split("/").slice(4).map(decodeURIComponent);
+const [root, artist, album, track] = window.location.pathname.split("/").slice(3).map(decodeURIComponent);
 
 const genresYmlUrl = chrome.runtime.getURL("genres.yml");
 
@@ -10,6 +10,12 @@ const style = `
     border-radius: 999px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
 `;
+
+function run() {
+	if (root === "music") {
+		stackGenreTags();
+	}
+}
 
 async function stackGenreTags() {
 	const genreParents = await getGenreParents();
@@ -65,4 +71,4 @@ function generateOutputPart(appliedGenres, genreParents, genre, depth, ancestors
 	return text;
 }
 
-stackGenreTags();
+run();
