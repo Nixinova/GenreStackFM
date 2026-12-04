@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.1.1
 - Fixed activation URL.
 
 ## 0.1
