@@ -44,12 +44,20 @@ async function stackGenreTags() {
 }
 
 async function getGenreParents() {
-	const ymlText = await fetch(genresYmlUrl).then((data) => data.text());
+	const response = await fetch(genresYmlUrl);
+	if (!response.ok) {
+		throw new Error(`Failed to load genre hierarchy (${response.status} ${response.statusText})`);
+	}
+	const ymlText = await response.text();
 	let genreParents = {};
-	for (const line of ymlText.split("\n")) {
-		if (!line.trim()) continue;
+	for (const [index, rawLine] of ymlText.split(/\r?\n/).entries()) {
+		const line = rawLine.trim();
+		if (!line) continue;
 		if (line.startsWith("#")) continue;
-		const matches = line.match(/^- (.+?): \[(.*)\]$/) ?? [];
+		const matches = line.match(/^- (.+?): \[(.*)\]$/);
+		if (!matches) {
+			throw new Error(`Invalid genre hierarchy entry at line ${index + 1}: ${rawLine}`);
+		}
 		const genreName = matches[1].trim();
 		const parents = matches[2]
 			.split(",")
