@@ -1,5 +1,8 @@
 # Changelog
 
+## Next
+- Adjusted genre tree.
+
 ## 0.1.2.1
 - Stability fixes.
 
