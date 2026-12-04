@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.1.2
 - Fixed retrieval of context.
 
 ## 0.1.1
