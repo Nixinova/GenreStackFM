@@ -1,6 +1,6 @@
-const [, root, artist, album, track] = window.location.pathname.split("/").map(decodeURIComponent);
-
 const genresYmlUrl = chrome.runtime.getURL("genres.yml");
+let currentUrl = window.location.href;
+let processedUrl = null;
 
 const style = `
     display: inline-block;
@@ -11,18 +11,33 @@ const style = `
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
 `;
 
-function run() {
-	if (root === "music") {
-		stackGenreTags();
+function checkForNavigation() {
+	const url = window.location.href;
+	if (url !== currentUrl) {
+		currentUrl = url;
+		document.querySelectorAll('[data-added-by="chrome-extension::Nixinova::GenreStackFM"]').forEach((element) => element.remove());
 	}
+
+	if (url === processedUrl) return;
+	const [, root] = new URL(url).pathname.split("/").map(decodeURIComponent);
+	if (root !== "music") {
+		processedUrl = url;
+		return;
+	}
+	if (!document.querySelector(".catalogue-tags")) return;
+
+	processedUrl = url;
+	stackGenreTags(url);
 }
 
-async function stackGenreTags() {
+async function stackGenreTags(pageUrl) {
 	const genreParents = await getGenreParents();
+	if (pageUrl !== window.location.href) return;
 
 	const userAppliedTags = [...document.querySelectorAll('ul.tags-list:has(a[href*="/user/"]) a')].map((x) => x.innerText);
 
-	const outputTarget = document.querySelector(".catalogue-tags").parentElement.parentElement;
+	const outputTarget = document.querySelector(".catalogue-tags")?.parentElement?.parentElement;
+	if (!outputTarget) return;
 
 	const appliedGenres = new Set(userAppliedTags);
 	const genresWithAppliedChildren = new Set();
@@ -79,4 +94,8 @@ function generateOutputPart(appliedGenres, genreParents, genre, depth, ancestors
 	return text;
 }
 
-run();
+const navigationObserver = new MutationObserver(checkForNavigation);
+navigationObserver.observe(document.documentElement, { childList: true, subtree: true });
+window.addEventListener("popstate", checkForNavigation);
+window.addEventListener("hashchange", checkForNavigation);
+checkForNavigation();

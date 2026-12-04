@@ -2,6 +2,7 @@
 
 ## Next
 - Adjusted genre tree.
+- Fixed extension not running on internal navigation.
 
 ## 0.1.2.1
 - Stability fixes.
