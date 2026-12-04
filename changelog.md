@@ -1,5 +1,8 @@
 # Changelog
 
+## Next
+- Fixed retrieval of context.
+
 ## 0.1.1
 - Fixed activation URL.
 

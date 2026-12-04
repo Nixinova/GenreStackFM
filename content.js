@@ -1,4 +1,4 @@
-const [root, artist, album, track] = window.location.pathname.split("/").slice(3).map(decodeURIComponent);
+const [, root, artist, album, track] = window.location.pathname.split("/").map(decodeURIComponent);
 
 const genresYmlUrl = chrome.runtime.getURL("genres.yml");
 
