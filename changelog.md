@@ -1,5 +1,8 @@
 # Changelog
 
+## Next
+- Adjusted genre tree.
+
 ## 0.1.3
 - Adjusted genre tree.
 - Fixed extension not running on internal navigation.
