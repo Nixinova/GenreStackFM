@@ -1,7 +1,7 @@
 # Changelog
 
-## Next
-- Adjusted genre tree.
+## 0.1.4
+- Changes to modules.
 
 ## 0.1.3
 - Adjusted genre tree.
