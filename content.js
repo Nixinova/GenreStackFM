@@ -1,4 +1,5 @@
-const genresYmlUrl = chrome.runtime.getURL("genres.yml");
+const genresYmlUrl = chrome.runtime.getURL("lib/Genrhizome/genres.yml");
+
 let currentUrl = window.location.href;
 let processedUrl = null;
 

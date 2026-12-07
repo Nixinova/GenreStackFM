@@ -1,0 +1,3 @@
+[submodule "lib/Genrhizome"]
+	path = lib/Genrhizome
+	url = https://github.com/Nixinova/Genrhizome
