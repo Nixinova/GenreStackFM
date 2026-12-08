@@ -88,7 +88,8 @@ function generateOutputPart(appliedGenres, genreParents, genre, depth, ancestors
 	if (ancestors.has(genre)) return "";
 	const nextAncestors = new Set(ancestors).add(genre);
 	const textColour = appliedGenres.has(genre) ? "" : "color: red;";
-	let text = `<div style="margin-left: ${depth * 32}px;"><span style="${style} ${textColour}">${genre}</span></div>`;
+	const wrapperStyle = `margin-left: ${depth * 32}px; font-size: ${10 - depth}0%;`;
+	let text = `<div style="${wrapperStyle}"><span style="${style} ${textColour}">${genre}</span></div>`;
 	for (const parent of genreParents[genre] ?? []) {
 		text += generateOutputPart(appliedGenres, genreParents, parent, depth + 1, nextAncestors);
 	}

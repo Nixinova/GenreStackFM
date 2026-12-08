@@ -1,5 +1,8 @@
 # Changelog
 
+## Next
+- Changed display to shrink font size per level.
+
 ## 0.1.4
 - Changes to modules.
 
