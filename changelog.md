@@ -2,6 +2,7 @@
 
 ## Next
 - Changed display to shrink font size per level.
+- Changed position of output on page.
 
 ## 0.1.4
 - Changes to modules.

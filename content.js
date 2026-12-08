@@ -37,7 +37,7 @@ async function stackGenreTags(pageUrl) {
 
 	const userAppliedTags = [...document.querySelectorAll('ul.tags-list:has(a[href*="/user/"]) a')].map((x) => x.innerText);
 
-	const outputTarget = document.querySelector(".catalogue-tags")?.parentElement?.parentElement;
+	const outputTarget = document.querySelector(".catalogue-tags")?.parentElement?.parentElement?.parentElement;
 	if (!outputTarget) return;
 
 	const appliedGenres = new Set(userAppliedTags);
